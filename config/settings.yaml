@@ -1,0 +1,38 @@
+---
+# Homepage settings — Miabi workspace dashboard
+# https://gethomepage.dev/configs/settings/
+
+title: Miabi · {{HOMEPAGE_VAR_MIABI_WORKSPACE}}
+description: Workspace dashboard for Miabi
+favicon: https://miabi.io/logo-gradient.svg
+
+theme: dark
+color: slate           # neutral dark base so the purple Miabi marks stand out
+headerStyle: boxed
+statusStyle: dot
+hideVersion: true
+useEqualHeights: true
+target: _blank         # tiles open the console in a new tab
+
+layout:
+  Workspace:
+    style: row
+    columns: 4
+    icon: https://miabi.io/logo-white.svg
+  Traffic:
+    style: row
+    columns: 4
+    icon: mdi-chart-line
+  Applications:
+    style: row
+    columns: 2
+    icon: mdi-application-cog
+  Platform:
+    style: row
+    columns: 4
+    icon: mdi-server-network
+
+quicklaunch:
+  searchDescriptions: true
+  hideInternetSearch: true
+  showSearchSuggestions: false

@@ -1,0 +1,48 @@
+---
+# Homepage header widgets — Miabi workspace dashboard
+# https://gethomepage.dev/widgets/info/
+
+- logo:
+    icon: https://miabi.io/logo-gradient.svg
+
+- greeting:
+    text_size: xl
+    text: "{{HOMEPAGE_VAR_MIABI_WORKSPACE}} workspace"
+
+- customapi:
+    url: "{{HOMEPAGE_VAR_MIABI_URL}}/api/v1/workspaces/{{HOMEPAGE_VAR_MIABI_WORKSPACE}}/overview"
+    icon: mdi-pulse
+    label: Workspace pulse
+    href: "{{HOMEPAGE_VAR_MIABI_URL}}/events"
+    refreshInterval: 30000
+    headers:
+      Authorization: "Bearer {{HOMEPAGE_VAR_MIABI_API_KEY}}"
+      Accept: application/json
+    # Labels must be unique: Homepage keys each field by its label.
+    mappings:
+      - field: data.running
+        label: Running
+        format: number
+      - field: data.failed
+        label: Failed
+        remap:
+          - value: 0
+            to: none
+      # recent_events is newest first, so item 0 is the latest.
+      - field: data.recent_events.0.type
+        label: Last event
+        remap:
+          - value: null
+            to: "—"
+      - field: data.recent_events.0.created_at
+        label: When
+        format: relativeDate
+        style: short
+        numeric: auto
+
+- datetime:
+    text_size: md
+    format:
+      dateStyle: medium
+      timeStyle: short
+      hour12: false

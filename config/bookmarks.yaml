@@ -1,0 +1,34 @@
+---
+# Homepage bookmarks — Miabi resources
+# https://gethomepage.dev/configs/bookmarks/
+
+- Miabi:
+    - Website:
+        - icon: https://miabi.io/logo-gradient.svg
+          href: https://miabi.io
+    - Documentation:
+        - icon: mdi-book-open-page-variant
+          href: https://docs.miabi.io
+    - Community forum:
+        - icon: mdi-forum
+          href: https://miabi.discourse.group
+    - Live demo:
+        - icon: mdi-play-circle-outline
+          href: https://demo.miabi.io
+
+- Ecosystem:
+    - Miabi on GitHub:
+        - icon: si-github
+          href: https://github.com/miabi-io/miabi
+    - miabi-cli:
+        - icon: mdi-console
+          href: https://github.com/miabi-io/miabi-cli
+    - Terraform provider:
+        - icon: si-terraform
+          href: https://github.com/miabi-io/terraform-provider-miabi
+    - Marketplace:
+        - icon: mdi-storefront-outline
+          href: https://marketplace.miabi.io/
+    - Goma Gateway:
+        - icon: mdi-gate
+          href: https://github.com/jkaninda/goma-gateway
