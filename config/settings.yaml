@@ -25,8 +25,12 @@ layout:
     icon: mdi-chart-line
   Applications:
     style: row
-    columns: 2
+    columns: 3
     icon: mdi-application-cog
+  Data:
+    style: row
+    columns: 3
+    icon: mdi-database-outline
   Platform:
     style: row
     columns: 4
