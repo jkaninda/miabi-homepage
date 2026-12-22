@@ -33,6 +33,11 @@ then transitions (deploying, restarting), then stopped, then running, so the top
 what needs attention. Both need a Miabi release with list sorting (`?sort=` was added
 alongside sorted, grouped and pinned resource lists in the console).
 
+Every link into the console carries `?workspace=<your workspace>`, so clicking a tile or a list
+row switches the console to this workspace first, even if you were last working in another one
+(and after sign-in, if your session had expired). The console drops the parameter once it has
+switched.
+
 Logos load from miabi.io (`logo-gradient.svg`, `logo-white.svg`); other icons are Material
 Design and Simple Icons, so nothing needs to be shipped beside the config.
 
