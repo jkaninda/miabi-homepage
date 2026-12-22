@@ -13,7 +13,7 @@
     url: "{{HOMEPAGE_VAR_MIABI_URL}}/api/v1/workspaces/{{HOMEPAGE_VAR_MIABI_WORKSPACE}}/overview"
     icon: mdi-pulse
     label: Workspace pulse
-    href: "{{HOMEPAGE_VAR_MIABI_URL}}/events"
+    href: "{{HOMEPAGE_VAR_MIABI_URL}}/events?workspace={{HOMEPAGE_VAR_MIABI_WORKSPACE}}"
     refreshInterval: 30000
     headers:
       Authorization: "Bearer {{HOMEPAGE_VAR_MIABI_API_KEY}}"

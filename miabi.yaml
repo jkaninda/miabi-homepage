@@ -75,6 +75,10 @@ spec:
       #   HOMEPAGE_VAR_MIABI_WORKSPACE  workspace name handle, id or uid (acme-prod)
       #   HOMEPAGE_VAR_MIABI_API_KEY    API key (mb_…), Viewer role is enough
       #
+      # Console links carry ?workspace=: the console switches to that workspace before
+      # opening the page (after sign-in, if needed), so a tile lands in the right one
+      # even when the browser was last on another workspace.
+      #
       # Refresh cadence follows how fast each source changes: live stats 10–15 s,
       # app state 30 s, usage/analytics 1–5 min. Analytics are pre-aggregated, so
       # hammering them buys nothing.
@@ -82,7 +86,7 @@ spec:
       - Workspace:
           - Overview:
               icon: https://miabi.io/logo-white.svg
-              href: "{{HOMEPAGE_VAR_MIABI_URL}}/apps"
+              href: "{{HOMEPAGE_VAR_MIABI_URL}}/apps?workspace={{HOMEPAGE_VAR_MIABI_WORKSPACE}}"
               description: Apps, databases & stacks
               widget:
                 type: customapi
@@ -107,7 +111,7 @@ spec:
 
           - Live usage:
               icon: mdi-gauge
-              href: "{{HOMEPAGE_VAR_MIABI_URL}}/metrics"
+              href: "{{HOMEPAGE_VAR_MIABI_URL}}/metrics?workspace={{HOMEPAGE_VAR_MIABI_WORKSPACE}}"
               description: Aggregated container stats, right now
               widget:
                 type: customapi
@@ -131,7 +135,7 @@ spec:
 
           - Plan & quota:
               icon: mdi-chart-donut
-              href: "{{HOMEPAGE_VAR_MIABI_URL}}/workspaces"
+              href: "{{HOMEPAGE_VAR_MIABI_URL}}/workspaces?workspace={{HOMEPAGE_VAR_MIABI_WORKSPACE}}"
               description: Reserved resources against plan limits
               widget:
                 type: customapi
@@ -158,7 +162,7 @@ spec:
 
           - Visitors now:
               icon: mdi-account-eye
-              href: "{{HOMEPAGE_VAR_MIABI_URL}}/analytics/web"
+              href: "{{HOMEPAGE_VAR_MIABI_URL}}/analytics/web?workspace={{HOMEPAGE_VAR_MIABI_WORKSPACE}}"
               description: Active in the last 5 min
               widget:
                 type: customapi
@@ -173,7 +177,7 @@ spec:
       - Traffic:
           - HTTP · last 24h:
               icon: mdi-swap-vertical
-              href: "{{HOMEPAGE_VAR_MIABI_URL}}/analytics/http"
+              href: "{{HOMEPAGE_VAR_MIABI_URL}}/analytics/http?workspace={{HOMEPAGE_VAR_MIABI_WORKSPACE}}"
               description: Requests through the gateway
               widget:
                 type: customapi
@@ -197,7 +201,7 @@ spec:
 
           - Performance · last 24h:
               icon: mdi-timer-outline
-              href: "{{HOMEPAGE_VAR_MIABI_URL}}/analytics/performance"
+              href: "{{HOMEPAGE_VAR_MIABI_URL}}/analytics/performance?workspace={{HOMEPAGE_VAR_MIABI_WORKSPACE}}"
               description: Gateway latency percentiles
               widget:
                 type: customapi
@@ -220,7 +224,7 @@ spec:
 
           - Top pages · 24h:
               icon: mdi-file-chart-outline
-              href: "{{HOMEPAGE_VAR_MIABI_URL}}/analytics/web"
+              href: "{{HOMEPAGE_VAR_MIABI_URL}}/analytics/web?workspace={{HOMEPAGE_VAR_MIABI_WORKSPACE}}"
               description: Most requested paths
               widget:
                 type: customapi
@@ -237,7 +241,7 @@ spec:
 
           - Status codes · 24h:
               icon: mdi-list-status
-              href: "{{HOMEPAGE_VAR_MIABI_URL}}/analytics/http"
+              href: "{{HOMEPAGE_VAR_MIABI_URL}}/analytics/http?workspace={{HOMEPAGE_VAR_MIABI_WORKSPACE}}"
               description: Responses by class
               widget:
                 type: customapi
@@ -266,7 +270,7 @@ spec:
           # running, so whatever needs attention is at the top of the tile.
           - App status · live:
               icon: mdi-heart-pulse
-              href: "{{HOMEPAGE_VAR_MIABI_URL}}/apps"
+              href: "{{HOMEPAGE_VAR_MIABI_URL}}/apps?workspace={{HOMEPAGE_VAR_MIABI_WORKSPACE}}"
               description: Observed state, trouble first
               widget:
                 type: customapi
@@ -279,7 +283,7 @@ spec:
                   name: display_name
                   label: live.status
                   limit: 12
-                  target: "{{HOMEPAGE_VAR_MIABI_URL}}/apps/{id}"
+                  target: "{{HOMEPAGE_VAR_MIABI_URL}}/apps/{id}?workspace={{HOMEPAGE_VAR_MIABI_WORKSPACE}}"
                   remap:
                     - value: no_container
                       to: no container
@@ -290,7 +294,7 @@ spec:
 
           - Recently deployed:
               icon: mdi-rocket-launch-outline
-              href: "{{HOMEPAGE_VAR_MIABI_URL}}/apps"
+              href: "{{HOMEPAGE_VAR_MIABI_URL}}/apps?workspace={{HOMEPAGE_VAR_MIABI_WORKSPACE}}"
               description: Latest releases first
               widget:
                 type: customapi
@@ -306,11 +310,11 @@ spec:
                   style: short
                   numeric: auto
                   limit: 8              # never-deployed apps sort last, with no date
-                  target: "{{HOMEPAGE_VAR_MIABI_URL}}/apps/{id}"
+                  target: "{{HOMEPAGE_VAR_MIABI_URL}}/apps/{id}?workspace={{HOMEPAGE_VAR_MIABI_WORKSPACE}}"
 
           - Recent events:
               icon: mdi-timeline-clock-outline
-              href: "{{HOMEPAGE_VAR_MIABI_URL}}/events"
+              href: "{{HOMEPAGE_VAR_MIABI_URL}}/events?workspace={{HOMEPAGE_VAR_MIABI_WORKSPACE}}"
               description: Latest app lifecycle events
               widget:
                 type: customapi
@@ -323,13 +327,13 @@ spec:
                   name: app_display_name
                   label: type
                   limit: 8
-                  target: "{{HOMEPAGE_VAR_MIABI_URL}}/apps/{application_id}"
+                  target: "{{HOMEPAGE_VAR_MIABI_URL}}/apps/{application_id}?workspace={{HOMEPAGE_VAR_MIABI_WORKSPACE}}"
 
       - Data:
           # Same ?sort= on the other resource lists: biggest first, worst first.
           - Largest databases:
               icon: mdi-database
-              href: "{{HOMEPAGE_VAR_MIABI_URL}}/databases"
+              href: "{{HOMEPAGE_VAR_MIABI_URL}}/databases?workspace={{HOMEPAGE_VAR_MIABI_WORKSPACE}}"
               description: By size on disk
               widget:
                 type: customapi
@@ -343,11 +347,11 @@ spec:
                   label: size_bytes
                   format: bytes
                   limit: 6
-                  target: "{{HOMEPAGE_VAR_MIABI_URL}}/databases/{id}"
+                  target: "{{HOMEPAGE_VAR_MIABI_URL}}/databases/{id}?workspace={{HOMEPAGE_VAR_MIABI_WORKSPACE}}"
 
           - Largest volumes:
               icon: mdi-harddisk
-              href: "{{HOMEPAGE_VAR_MIABI_URL}}/volumes"
+              href: "{{HOMEPAGE_VAR_MIABI_URL}}/volumes?workspace={{HOMEPAGE_VAR_MIABI_WORKSPACE}}"
               description: By size on disk
               widget:
                 type: customapi
@@ -361,11 +365,11 @@ spec:
                   label: size_bytes
                   format: bytes
                   limit: 6
-                  target: "{{HOMEPAGE_VAR_MIABI_URL}}/volumes/{id}"
+                  target: "{{HOMEPAGE_VAR_MIABI_URL}}/volumes/{id}?workspace={{HOMEPAGE_VAR_MIABI_WORKSPACE}}"
 
           - Stacks:
               icon: mdi-layers-triple-outline
-              href: "{{HOMEPAGE_VAR_MIABI_URL}}/stacks"
+              href: "{{HOMEPAGE_VAR_MIABI_URL}}/stacks?workspace={{HOMEPAGE_VAR_MIABI_WORKSPACE}}"
               description: Stacks with failing apps first
               widget:
                 type: customapi
@@ -379,12 +383,12 @@ spec:
                   label: app_count
                   suffix: apps
                   limit: 6
-                  target: "{{HOMEPAGE_VAR_MIABI_URL}}/stacks/{id}"
+                  target: "{{HOMEPAGE_VAR_MIABI_URL}}/stacks/{id}?workspace={{HOMEPAGE_VAR_MIABI_WORKSPACE}}"
 
       - Platform:
           - Miabi console:
               icon: https://miabi.io/logo-white.svg
-              href: "{{HOMEPAGE_VAR_MIABI_URL}}/"
+              href: "{{HOMEPAGE_VAR_MIABI_URL}}/?workspace={{HOMEPAGE_VAR_MIABI_WORKSPACE}}"
               description: Web console
               siteMonitor: "{{HOMEPAGE_VAR_MIABI_URL}}/healthz"
 
@@ -396,32 +400,32 @@ spec:
 
           - Routes:
               icon: mdi-routes
-              href: "{{HOMEPAGE_VAR_MIABI_URL}}/routes"
+              href: "{{HOMEPAGE_VAR_MIABI_URL}}/routes?workspace={{HOMEPAGE_VAR_MIABI_WORKSPACE}}"
               description: Hostnames, middlewares & TLS
 
           - Pipelines:
               icon: mdi-pipe
-              href: "{{HOMEPAGE_VAR_MIABI_URL}}/pipelines"
+              href: "{{HOMEPAGE_VAR_MIABI_URL}}/pipelines?workspace={{HOMEPAGE_VAR_MIABI_WORKSPACE}}"
               description: CI/CD runs & runners
 
           - GitOps:
               icon: mdi-source-branch-sync
-              href: "{{HOMEPAGE_VAR_MIABI_URL}}/gitops"
+              href: "{{HOMEPAGE_VAR_MIABI_URL}}/gitops?workspace={{HOMEPAGE_VAR_MIABI_WORKSPACE}}"
               description: Declarative miabi.io/v1 sync
 
           - Domains:
               icon: mdi-web
-              href: "{{HOMEPAGE_VAR_MIABI_URL}}/domains"
+              href: "{{HOMEPAGE_VAR_MIABI_URL}}/domains?workspace={{HOMEPAGE_VAR_MIABI_WORKSPACE}}"
               description: Custom domains & certificates
 
           - Jobs:
               icon: mdi-calendar-clock
-              href: "{{HOMEPAGE_VAR_MIABI_URL}}/jobs"
+              href: "{{HOMEPAGE_VAR_MIABI_URL}}/jobs?workspace={{HOMEPAGE_VAR_MIABI_WORKSPACE}}"
               description: One-off & scheduled jobs
 
           - Marketplace:
               icon: mdi-storefront-outline
-              href: "{{HOMEPAGE_VAR_MIABI_URL}}/marketplace"
+              href: "{{HOMEPAGE_VAR_MIABI_URL}}/marketplace?workspace={{HOMEPAGE_VAR_MIABI_WORKSPACE}}"
               description: One-click app templates
     widgets.yaml: |
       ---
@@ -439,7 +443,7 @@ spec:
           url: "{{HOMEPAGE_VAR_MIABI_URL}}/api/v1/workspaces/{{HOMEPAGE_VAR_MIABI_WORKSPACE}}/overview"
           icon: mdi-pulse
           label: Workspace pulse
-          href: "{{HOMEPAGE_VAR_MIABI_URL}}/events"
+          href: "{{HOMEPAGE_VAR_MIABI_URL}}/events?workspace={{HOMEPAGE_VAR_MIABI_WORKSPACE}}"
           refreshInterval: 30000
           headers:
             Authorization: "Bearer {{HOMEPAGE_VAR_MIABI_API_KEY}}"
