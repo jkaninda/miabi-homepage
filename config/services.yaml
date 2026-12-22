@@ -195,21 +195,53 @@
               format: number
 
 - Applications:
-    - App health:
+    # The apps list takes ?live=true (each app's observed container state, read
+    # from the engine in parallel, capped at ~4 s) and ?sort=<field>, - prefixed
+    # for descending. sort=status ranks trouble first (failed, exited, unhealthy,
+    # no container…), then transitions (deploying, restarting…), then stopped, then
+    # running, so whatever needs attention is at the top of the tile.
+    - App status · live:
         icon: mdi-heart-pulse
         href: "{{HOMEPAGE_VAR_MIABI_URL}}/apps"
-        description: healthy · unhealthy · unknown — click to open
+        description: Observed state, trouble first
         widget:
           type: customapi
-          url: "{{HOMEPAGE_VAR_MIABI_URL}}/api/v1/workspaces/{{HOMEPAGE_VAR_MIABI_WORKSPACE}}/overview"
+          url: "{{HOMEPAGE_VAR_MIABI_URL}}/api/v1/workspaces/{{HOMEPAGE_VAR_MIABI_WORKSPACE}}/apps?live=true&sort=status"
           refreshInterval: 30000
           headers: *miabi_auth
           display: dynamic-list
           mappings:
-            items: data.apps
+            items: data
             name: display_name
-            label: health
-            limit: 15
+            label: live.status
+            limit: 12
+            target: "{{HOMEPAGE_VAR_MIABI_URL}}/apps/{id}"
+            remap:
+              - value: no_container
+                to: no container
+              - value: running_job
+                to: running job
+              - value: unknown
+                to: "?"
+
+    - Recently deployed:
+        icon: mdi-rocket-launch-outline
+        href: "{{HOMEPAGE_VAR_MIABI_URL}}/apps"
+        description: Latest releases first
+        widget:
+          type: customapi
+          url: "{{HOMEPAGE_VAR_MIABI_URL}}/api/v1/workspaces/{{HOMEPAGE_VAR_MIABI_WORKSPACE}}/apps?sort=-last_deployed_at"
+          refreshInterval: 60000
+          headers: *miabi_auth
+          display: dynamic-list
+          mappings:
+            items: data
+            name: display_name
+            label: last_deployed_at
+            format: relativeDate
+            style: short
+            numeric: auto
+            limit: 8              # never-deployed apps sort last, with no date
             target: "{{HOMEPAGE_VAR_MIABI_URL}}/apps/{id}"
 
     - Recent events:
@@ -226,8 +258,64 @@
             items: data.recent_events
             name: app_display_name
             label: type
-            limit: 10
+            limit: 8
             target: "{{HOMEPAGE_VAR_MIABI_URL}}/apps/{application_id}"
+
+- Data:
+    # Same ?sort= on the other resource lists: biggest first, worst first.
+    - Largest databases:
+        icon: mdi-database
+        href: "{{HOMEPAGE_VAR_MIABI_URL}}/databases"
+        description: By size on disk
+        widget:
+          type: customapi
+          url: "{{HOMEPAGE_VAR_MIABI_URL}}/api/v1/workspaces/{{HOMEPAGE_VAR_MIABI_WORKSPACE}}/databases?sort=-size"
+          refreshInterval: 300000   # sizes are measured periodically, not per request
+          headers: *miabi_auth
+          display: dynamic-list
+          mappings:
+            items: data
+            name: display_name
+            label: size_bytes
+            format: bytes
+            limit: 6
+            target: "{{HOMEPAGE_VAR_MIABI_URL}}/databases/{id}"
+
+    - Largest volumes:
+        icon: mdi-harddisk
+        href: "{{HOMEPAGE_VAR_MIABI_URL}}/volumes"
+        description: By size on disk
+        widget:
+          type: customapi
+          url: "{{HOMEPAGE_VAR_MIABI_URL}}/api/v1/workspaces/{{HOMEPAGE_VAR_MIABI_WORKSPACE}}/volumes?sort=-size"
+          refreshInterval: 300000
+          headers: *miabi_auth
+          display: dynamic-list
+          mappings:
+            items: data
+            name: display_name
+            label: size_bytes
+            format: bytes
+            limit: 6
+            target: "{{HOMEPAGE_VAR_MIABI_URL}}/volumes/{id}"
+
+    - Stacks:
+        icon: mdi-layers-triple-outline
+        href: "{{HOMEPAGE_VAR_MIABI_URL}}/stacks"
+        description: Stacks with failing apps first
+        widget:
+          type: customapi
+          url: "{{HOMEPAGE_VAR_MIABI_URL}}/api/v1/workspaces/{{HOMEPAGE_VAR_MIABI_WORKSPACE}}/stacks?sort=status"
+          refreshInterval: 60000
+          headers: *miabi_auth
+          display: dynamic-list
+          mappings:
+            items: data
+            name: display_name
+            label: app_count
+            suffix: apps
+            limit: 6
+            target: "{{HOMEPAGE_VAR_MIABI_URL}}/stacks/{id}"
 
 - Platform:
     - Miabi console:
@@ -242,25 +330,10 @@
         description: OpenAPI reference for this instance
         siteMonitor: "{{HOMEPAGE_VAR_MIABI_URL}}/openapi.json"
 
-    - Stacks:
-        icon: mdi-layers-triple-outline
-        href: "{{HOMEPAGE_VAR_MIABI_URL}}/stacks"
-        description: Grouped apps & shared networks
-
     - Routes:
         icon: mdi-routes
         href: "{{HOMEPAGE_VAR_MIABI_URL}}/routes"
         description: Hostnames, middlewares & TLS
-
-    - Databases:
-        icon: mdi-database
-        href: "{{HOMEPAGE_VAR_MIABI_URL}}/databases"
-        description: PostgreSQL, MySQL, Redis, MongoDB…
-
-    - Volumes:
-        icon: mdi-harddisk
-        href: "{{HOMEPAGE_VAR_MIABI_URL}}/volumes"
-        description: Persistent storage & backups
 
     - Pipelines:
         icon: mdi-pipe
@@ -271,3 +344,18 @@
         icon: mdi-source-branch-sync
         href: "{{HOMEPAGE_VAR_MIABI_URL}}/gitops"
         description: Declarative miabi.io/v1 sync
+
+    - Domains:
+        icon: mdi-web
+        href: "{{HOMEPAGE_VAR_MIABI_URL}}/domains"
+        description: Custom domains & certificates
+
+    - Jobs:
+        icon: mdi-calendar-clock
+        href: "{{HOMEPAGE_VAR_MIABI_URL}}/jobs"
+        description: One-off & scheduled jobs
+
+    - Marketplace:
+        icon: mdi-storefront-outline
+        href: "{{HOMEPAGE_VAR_MIABI_URL}}/marketplace"
+        description: One-click app templates

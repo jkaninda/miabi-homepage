@@ -3,7 +3,7 @@
 A [Homepage](https://github.com/gethomepage/homepage) dashboard that shows one Miabi
 workspace at a glance, using only Miabi's REST API (`/api/v1`) with a read-only key.
 
-![Miabi workspace dashboard: workspace, traffic and application tiles](docs/dashboard.png)
+![Miabi workspace dashboard: workspace, traffic, live application and data tiles](docs/dashboard.png)
 
 ## What's on it
 
@@ -17,9 +17,21 @@ workspace at a glance, using only Miabi's REST API (`/api/v1`) with a read-only 
 | | Performance 24h: p50 / p95 / p99 | same |
 | | Status codes 24h: 2xx / 3xx / 4xx / 5xx | `analytics/summary` → `status` |
 | | Top pages 24h | `GET /workspaces/{ws}/analytics?range=24h` |
-| Applications | App health list (click → app in console) | `overview` → `apps[]` |
+| Applications | App status, live, failing first (click → app) | `GET /workspaces/{ws}/apps?live=true&sort=status` |
+| | Recently deployed, newest release first | `GET /workspaces/{ws}/apps?sort=-last_deployed_at` |
 | | Recent events (click → app) | `overview` → `recent_events[]` |
+| Data | Largest databases | `GET /workspaces/{ws}/databases?sort=-size` |
+| | Largest volumes | `GET /workspaces/{ws}/volumes?sort=-size` |
+| | Stacks, those with failing apps first | `GET /workspaces/{ws}/stacks?sort=status` |
 | Platform | Console & API docs with up/down dots, plus shortcuts | `/healthz`, `/openapi.json` |
+
+The list tiles let Miabi do the work: `?sort=<field>` (prefix `-` for descending) orders the
+list on the server, and `?live=true` adds each app's observed container state (`live.status`,
+ready/desired replicas, restarts, uptime), read from the engine rather than the status stored at
+deploy time. Sorting by `status` puts trouble first (failed, exited, unhealthy, no container),
+then transitions (deploying, restarting), then stopped, then running, so the top of the tile is
+what needs attention. Both need a Miabi release with list sorting (`?sort=` was added
+alongside sorted, grouped and pinned resource lists in the console).
 
 Logos load from miabi.io (`logo-gradient.svg`, `logo-white.svg`); other icons are Material
 Design and Simple Icons, so nothing needs to be shipped beside the config.
