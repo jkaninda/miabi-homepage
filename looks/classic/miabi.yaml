@@ -1,0 +1,23 @@
+# Look: classic - Plain slate, no background image.
+#
+#   miabi apply -f looks/classic/miabi.yaml
+#
+# Replaces the homepage-look config from ../../miabi.yaml; Miabi then redeploys the
+# dashboard. Install that bundle first, and don't add --prune here: this file names
+# only the look, so pruning would delete the rest of the dashboard.
+# The embedded files are copies of the ones beside this file. Edit those, then run
+# scripts/sync-manifests.py.
+---
+apiVersion: miabi.io/v1
+kind: Config
+metadata:
+  name: homepage-look
+  annotations:
+    miabi.io/description: "Homepage look: classic (Plain slate, no background image)"
+spec:
+  delimiters: ["<<", ">>"]
+  data:
+    custom.css: |
+      /* Look: classic - Plain slate, no background image. Homepage's own styling, nothing overridden. */
+    background.svg: |
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"/>

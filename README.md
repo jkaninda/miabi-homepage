@@ -3,7 +3,9 @@
 A [Homepage](https://github.com/gethomepage/homepage) dashboard that shows one Miabi
 workspace at a glance, using only Miabi's REST API (`/api/v1`) with a read-only key.
 
-![Miabi workspace dashboard: workspace, traffic, live application and data tiles](docs/dashboard.png)
+![Miabi workspace dashboard in the default Petals look: workspace, traffic and live application tiles](docs/look-petals.jpg)
+
+It comes in [four looks](#looks).
 
 ## What's on it
 
@@ -61,11 +63,13 @@ The bundle is plain `miabi.io/v1` documents:
 
 - `Config/homepage-config` holds the four YAML files, rendered on `<< >>` so Homepage's own
   `{{HOMEPAGE_VAR_*}}` placeholders pass through untouched. They are copies of `./config`:
-  keep the two in sync when you edit.
+  see [Editing](#editing).
+- `Config/homepage-look` holds the look: `custom.css` and `background.svg`, copies of
+  `./looks/petals`. See [Looks](#looks) to swap it.
 - `Volume/homepage-data` (1Gi) is mounted at `/app/config`. Homepage writes its default files
   and logs there, and under a restricted security profile (non-root uid) only a volume is
-  writable. The four dashboard files are mounted read-only on top of it, at
-  `/app/config/*.yaml`. Nesting a config inside a volume needs a Miabi release that allows it.
+  writable. The dashboard files are mounted read-only on top of it, at
+  `/app/config/*.yaml` and `/app/config/custom.css`. Nesting a config inside a volume needs a Miabi release that allows it.
 - `Application/homepage` runs a pinned image with an HTTP health check (`/api/healthcheck`),
   rolling deploys, `noNewPrivileges` and resource limits. It is served through external access
   at `homepage.<base-domain>`, and `HOMEPAGE_ALLOWED_HOSTS` is filled in from its own public
@@ -83,6 +87,48 @@ To remove it: `miabi delete -f miabi.yaml`.
 ```bash
 cp .env.example .env     # URL, workspace handle, API key, allowed host
 docker compose up -d     # → http://localhost:3000
+```
+
+## Looks
+
+A look changes the top bar, background and colours. The tiles and layout stay the same.
+
+| Petals (default) | Routes |
+|---|---|
+| ![Petals: Miabi mark on navy with a floating glass bar](docs/look-petals.jpg) | ![Routes: traffic paths on near-black with a slim bar](docs/look-routes.jpg) |
+| The Miabi mark on navy, floating glass bar | Traffic paths on near-black, slim bar that stays visible as you scroll |
+
+| Dusk | Classic |
+|---|---|
+| ![Dusk: violet hills under a moon with a large header](docs/look-dusk.jpg) | ![Classic: plain slate](docs/look-classic.jpg) |
+| Violet hills under a moon, large open header | Plain slate, no background image |
+
+**On Miabi**, install `miabi.yaml` first, then apply the look you want:
+
+```bash
+miabi apply -f looks/dusk/miabi.yaml     # or classic, petals, routes
+```
+
+Every look file defines the same `Config/homepage-look`, so applying one replaces the last and
+Miabi redeploys the dashboard. Two things to know:
+
+- `miabi.yaml` includes Petals. After applying it again, re-apply your look.
+- Don't use `--prune` with a look file: it names only the look, so pruning would delete the
+  rest of the dashboard.
+
+**With Docker Compose**, set `HOMEPAGE_LOOK=dusk` in `.env` and run `docker compose up -d`.
+
+**To make your own**, copy a folder in `looks/`, change `custom.css` and `background.svg`, update
+the name in the comments and description of its `miabi.yaml`, then sync as below.
+
+## Editing
+
+Edit the files in `config/` and `looks/`, never the copies inside the `miabi.yaml` manifests. Then
+copy your changes into the manifests (needs only Python 3):
+
+```bash
+scripts/sync-manifests.py            # update every manifest
+scripts/sync-manifests.py --check    # only report what is out of date, as CI does
 ```
 
 ## Notes

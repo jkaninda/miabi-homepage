@@ -1,0 +1,63 @@
+# Look: petals - Miabi mark on navy, floating glass bar.
+#
+#   miabi apply -f looks/petals/miabi.yaml
+#
+# Replaces the homepage-look config from ../../miabi.yaml; Miabi then redeploys the
+# dashboard. Install that bundle first, and don't add --prune here: this file names
+# only the look, so pruning would delete the rest of the dashboard.
+# The embedded files are copies of the ones beside this file. Edit those, then run
+# scripts/sync-manifests.py.
+---
+apiVersion: miabi.io/v1
+kind: Config
+metadata:
+  name: homepage-look
+  annotations:
+    miabi.io/description: "Homepage look: petals (Miabi mark on navy, floating glass bar)"
+spec:
+  delimiters: ["<<", ">>"]
+  data:
+    custom.css: |
+      /* Look: petals - Miabi mark on navy, floating glass bar */
+
+      /* Palette: recolours the "slate" theme set in settings.yaml */
+      html.theme-slate {
+        --color-50: 245 243 255; --color-100: 237 233 254; --color-200: 221 214 254; --color-300: 196 181 253; --color-400: 167 139 250;
+        --color-500: 139 92 246; --color-600: 124 58 237; --color-700: 109 40 217; --color-800: 91 33 182; --color-900: 76 29 149;
+        --color-logo-start: 167 139 250; --color-logo-stop: 109 40 217;
+      }
+
+      /* Background: the page scrolls inside this element, so the picture stays put */
+      #page_wrapper { background: #101a37 url("/images/background.svg") center / cover no-repeat; }
+
+      /* Header: one row of readable figures, value above label */
+      #information-widgets .information-widget-label { display: none; }
+      #information-widgets .information-widget-customapi .flex-wrap > div { flex-direction: column-reverse; align-items: flex-start; }
+      #information-widgets .information-widget-customapi span:first-child { font-size: .75rem; color: #b9b5d3; }
+      #information-widgets .information-widget-customapi span:last-child { font-size: 1.05rem; line-height: 1.35; font-weight: 600; color: #fff; }
+      #information-widgets .information-widget-greeting span { color: #fff; font-weight: 600; }
+      #information-widgets .information-widget-datetime span { color: #dcd8ee; }
+
+      @media (max-width: 899px) {
+        #information-widgets #widgets-wrap { row-gap: 12px; justify-content: flex-start; }
+        #information-widgets .information-widget-customapi { flex-basis: 100%; }
+        #information-widgets .information-widget-customapi .flex-wrap { gap: 8px 14px; }
+      }
+
+      /* Tiles: opaque enough to read over the picture */
+      .service-card { background: rgb(20 27 60 / .88) !important; border-radius: 10px; }
+      .service-block { background: rgb(255 255 255 / .06) !important; border-radius: 6px; flex: 1 1 auto; margin: 2px; padding: 4px 2px; }
+      .service-block-value { font-weight: 600; font-size: .9rem; white-space: nowrap; color: #fff; }
+      .service-block-label { font-weight: 500; text-transform: none; color: #b9b5d3; }
+      .service-description { color: #b9b5d3 !important; }
+      .service-group-name { color: #fff !important; }
+
+      /* Top bar: floating glass bar, figures split by hairlines */
+      #information-widgets { background: rgb(20 27 60 / .8) !important; border: 1px solid rgb(192 132 252 / .28); border-radius: 16px; padding: 14px 22px; backdrop-filter: blur(14px); }
+      #information-widgets .information-widget-customapi .flex-none { display: none; }
+      @media (min-width: 900px) {
+        #information-widgets .information-widget-customapi { margin-left: 20px; }
+        #information-widgets .information-widget-customapi .flex-wrap > div { padding: 0 20px; border-left: 1px solid rgb(255 255 255 / .14); }
+      }
+    background.svg: |
+      <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1920 1200" preserveAspectRatio="xMidYMid slice"><defs></defs><path fill="#101a37" d="M0 0h1920v1200H0z"/><g transform="translate(1560 330) rotate(14) scale(1.75) translate(-512 -512)"><g transform="rotate(0 512 512)"><path d="M486 168C416 166 306 168 326 168C226 168 168 226 168 326L168 354C168 454 226 486 326 486L354 486C416 486 458 458 472 472C458 458 486 416 486 354Z" fill="#3b2373"/><path d="M352 354L470 470" stroke="#101a37" stroke-width="26" stroke-linecap="round"/><circle cx="352" cy="354" r="45" fill="#101a37"/></g><g transform="rotate(90 512 512)"><path d="M486 168C416 166 306 168 326 168C226 168 168 226 168 326L168 354C168 454 226 486 326 486L354 486C416 486 458 458 472 472C458 458 486 416 486 354Z" fill="#4a2a8c"/><path d="M352 354L470 470" stroke="#101a37" stroke-width="26" stroke-linecap="round"/><circle cx="352" cy="354" r="45" fill="#101a37"/></g><g transform="rotate(180 512 512)"><path d="M486 168C416 166 306 168 326 168C226 168 168 226 168 326L168 354C168 454 226 486 326 486L354 486C416 486 458 458 472 472C458 458 486 416 486 354Z" fill="#33206a"/><path d="M352 354L470 470" stroke="#101a37" stroke-width="26" stroke-linecap="round"/><circle cx="352" cy="354" r="45" fill="#101a37"/></g><g transform="rotate(270 512 512)"><path d="M486 168C416 166 306 168 326 168C226 168 168 226 168 326L168 354C168 454 226 486 326 486L354 486C416 486 458 458 472 472C458 458 486 416 486 354Z" fill="#281c58"/><path d="M352 354L470 470" stroke="#101a37" stroke-width="26" stroke-linecap="round"/><circle cx="352" cy="354" r="45" fill="#101a37"/></g></g><g transform="translate(120 1130) rotate(-10) scale(1.15) translate(-512 -512)"><g transform="rotate(0 512 512)"><path d="M486 168C416 166 306 168 326 168C226 168 168 226 168 326L168 354C168 454 226 486 326 486L354 486C416 486 458 458 472 472C458 458 486 416 486 354Z" fill="#1f1d4e"/><path d="M352 354L470 470" stroke="#101a37" stroke-width="26" stroke-linecap="round"/><circle cx="352" cy="354" r="45" fill="#101a37"/></g><g transform="rotate(90 512 512)"><path d="M486 168C416 166 306 168 326 168C226 168 168 226 168 326L168 354C168 454 226 486 326 486L354 486C416 486 458 458 472 472C458 458 486 416 486 354Z" fill="#261f5a"/><path d="M352 354L470 470" stroke="#101a37" stroke-width="26" stroke-linecap="round"/><circle cx="352" cy="354" r="45" fill="#101a37"/></g><g transform="rotate(180 512 512)"><path d="M486 168C416 166 306 168 326 168C226 168 168 226 168 326L168 354C168 454 226 486 326 486L354 486C416 486 458 458 472 472C458 458 486 416 486 354Z" fill="#1c1b48"/><path d="M352 354L470 470" stroke="#101a37" stroke-width="26" stroke-linecap="round"/><circle cx="352" cy="354" r="45" fill="#101a37"/></g><g transform="rotate(270 512 512)"><path d="M486 168C416 166 306 168 326 168C226 168 168 226 168 326L168 354C168 454 226 486 326 486L354 486C416 486 458 458 472 472C458 458 486 416 486 354Z" fill="#191a42"/><path d="M352 354L470 470" stroke="#101a37" stroke-width="26" stroke-linecap="round"/><circle cx="352" cy="354" r="45" fill="#101a37"/></g></g></svg>
