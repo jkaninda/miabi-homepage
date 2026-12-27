@@ -1,0 +1,69 @@
+# Look: dusk - Violet hills at dusk, large open header.
+#
+#   miabi apply -f looks/dusk/miabi.yaml
+#
+# Replaces the homepage-look config from ../../miabi.yaml; Miabi then redeploys the
+# dashboard. Install that bundle first, and don't add --prune here: this file names
+# only the look, so pruning would delete the rest of the dashboard.
+# The embedded files are copies of the ones beside this file. Edit those, then run
+# scripts/sync-manifests.py.
+---
+apiVersion: miabi.io/v1
+kind: Config
+metadata:
+  name: homepage-look
+  annotations:
+    miabi.io/description: "Homepage look: dusk (Violet hills at dusk, large open header)"
+spec:
+  delimiters: ["<<", ">>"]
+  data:
+    custom.css: |
+      /* Look: dusk - Violet hills at dusk, large open header */
+
+      /* Palette: recolours the "slate" theme set in settings.yaml */
+      html.theme-slate {
+        --color-50: 245 243 255; --color-100: 237 233 254; --color-200: 221 214 254; --color-300: 196 181 253; --color-400: 167 139 250;
+        --color-500: 139 92 246; --color-600: 124 58 237; --color-700: 109 40 217; --color-800: 91 33 182; --color-900: 76 29 149;
+        --color-logo-start: 167 139 250; --color-logo-stop: 109 40 217;
+      }
+
+      /* Background: the page scrolls inside this element, so the picture stays put */
+      #page_wrapper { background: #25194e url("/images/background.svg") center / cover no-repeat; }
+
+      /* Header: one row of readable figures, value above label */
+      #information-widgets .information-widget-label { display: none; }
+      #information-widgets .information-widget-customapi .flex-wrap > div { flex-direction: column-reverse; align-items: flex-start; }
+      #information-widgets .information-widget-customapi span:first-child { font-size: .75rem; color: #b9b5d3; }
+      #information-widgets .information-widget-customapi span:last-child { font-size: 1.05rem; line-height: 1.35; font-weight: 600; color: #fff; }
+      #information-widgets .information-widget-greeting span { color: #fff; font-weight: 600; }
+      #information-widgets .information-widget-datetime span { color: #dcd8ee; }
+
+      @media (max-width: 899px) {
+        #information-widgets #widgets-wrap { row-gap: 12px; justify-content: flex-start; }
+        #information-widgets .information-widget-customapi { flex-basis: 100%; }
+        #information-widgets .information-widget-customapi .flex-wrap { gap: 8px 14px; }
+      }
+
+      /* Tiles: opaque enough to read over the picture */
+      .service-card { background: rgb(24 17 54 / .86) !important; border-radius: 10px; }
+      .service-block { background: rgb(255 255 255 / .07) !important; border-radius: 6px; flex: 1 1 auto; margin: 2px; padding: 4px 2px; }
+      .service-block-value { font-weight: 600; font-size: .9rem; white-space: nowrap; color: #fff; }
+      .service-block-label { font-weight: 500; text-transform: none; color: #b9b5d3; }
+      .service-description { color: #b9b5d3 !important; }
+      .service-group-name { color: #fff !important; }
+
+      /* Top bar: no bar. Big workspace name, figures beneath it, picture showing through */
+      #information-widgets { background: none !important; box-shadow: none; padding: 28px 4px 36px; }
+      #information-widgets .information-widget-logo img { width: 72px !important; height: 72px !important; }
+      #information-widgets .information-widget-greeting span { font-size: clamp(1.8rem, 4vw, 3rem); line-height: 1.1; letter-spacing: -.02em; }
+      #information-widgets .information-widget-customapi .flex-none { display: none; }
+      #information-widgets .information-widget-customapi span:first-child { color: #e6dcf7; }
+      #information-widgets .information-widget-datetime span { color: #fff; font-size: 1.1rem; }
+      @media (min-width: 900px) {
+        #information-widgets .information-widget-customapi { order: 3; flex-basis: 100%; margin-top: 22px; }
+        #information-widgets .information-widget-customapi .flex-wrap { gap: 40px; }
+        #information-widgets .information-widget-customapi .flex-wrap > div { padding: 0; }
+        #information-widgets .information-widget-customapi span:last-child { font-size: 1.5rem; }
+      }
+    background.svg: |
+      <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1920 1200" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="k" x2="0" y2="1"><stop stop-color="#1a1440"/><stop offset=".28" stop-color="#4b2a86"/><stop offset=".48" stop-color="#b06fd0"/></linearGradient></defs><path fill="url(#k)" d="M0 0h1920v1200H0z"/><circle cx="976" cy="177" r="0.8" fill="#efe4ff" opacity="0.75"/><circle cx="105" cy="153" r="1.0" fill="#efe4ff" opacity="0.60"/><circle cx="1774" cy="216" r="0.7" fill="#efe4ff" opacity="0.44"/><circle cx="544" cy="153" r="1.1" fill="#efe4ff" opacity="0.40"/><circle cx="1020" cy="257" r="0.8" fill="#efe4ff" opacity="0.74"/><circle cx="879" cy="362" r="1.4" fill="#efe4ff" opacity="0.58"/><circle cx="991" cy="212" r="1.5" fill="#efe4ff" opacity="0.76"/><circle cx="761" cy="297" r="0.9" fill="#efe4ff" opacity="0.55"/><circle cx="673" cy="138" r="1.0" fill="#efe4ff" opacity="0.68"/><circle cx="1684" cy="46" r="1.6" fill="#efe4ff" opacity="0.25"/><circle cx="781" cy="64" r="0.6" fill="#efe4ff" opacity="0.80"/><circle cx="422" cy="265" r="0.7" fill="#efe4ff" opacity="0.47"/><circle cx="1138" cy="57" r="1.8" fill="#efe4ff" opacity="0.73"/><circle cx="1709" cy="371" r="1.8" fill="#efe4ff" opacity="0.66"/><circle cx="528" cy="4" r="0.8" fill="#efe4ff" opacity="0.25"/><circle cx="3" cy="259" r="0.8" fill="#efe4ff" opacity="0.64"/><circle cx="939" cy="288" r="0.8" fill="#efe4ff" opacity="0.73"/><circle cx="451" cy="157" r="1.8" fill="#efe4ff" opacity="0.27"/><circle cx="939" cy="1" r="1.8" fill="#efe4ff" opacity="0.58"/><circle cx="1770" cy="8" r="1.8" fill="#efe4ff" opacity="0.31"/><circle cx="1859" cy="237" r="1.5" fill="#efe4ff" opacity="0.36"/><circle cx="427" cy="87" r="1.3" fill="#efe4ff" opacity="0.23"/><circle cx="1477" cy="294" r="1.5" fill="#efe4ff" opacity="0.50"/><circle cx="62" cy="46" r="1.8" fill="#efe4ff" opacity="0.28"/><circle cx="1320" cy="375" r="0.6" fill="#efe4ff" opacity="0.73"/><circle cx="1653" cy="416" r="1.8" fill="#efe4ff" opacity="0.66"/><circle cx="805" cy="104" r="1.5" fill="#efe4ff" opacity="0.73"/><circle cx="764" cy="98" r="1.1" fill="#efe4ff" opacity="0.73"/><circle cx="1072" cy="147" r="1.4" fill="#efe4ff" opacity="0.64"/><circle cx="643" cy="304" r="1.1" fill="#efe4ff" opacity="0.32"/><circle cx="598" cy="413" r="1.9" fill="#efe4ff" opacity="0.58"/><circle cx="1674" cy="385" r="0.8" fill="#efe4ff" opacity="0.59"/><circle cx="259" cy="208" r="1.3" fill="#efe4ff" opacity="0.66"/><circle cx="1815" cy="202" r="0.8" fill="#efe4ff" opacity="0.47"/><circle cx="318" cy="278" r="1.2" fill="#efe4ff" opacity="0.54"/><circle cx="972" cy="318" r="1.0" fill="#efe4ff" opacity="0.65"/><circle cx="49" cy="125" r="1.3" fill="#efe4ff" opacity="0.32"/><circle cx="1388" cy="122" r="0.8" fill="#efe4ff" opacity="0.60"/><circle cx="824" cy="31" r="1.6" fill="#efe4ff" opacity="0.69"/><circle cx="1757" cy="382" r="1.5" fill="#efe4ff" opacity="0.78"/><circle cx="48" cy="320" r="1.3" fill="#efe4ff" opacity="0.63"/><circle cx="1724" cy="15" r="0.7" fill="#efe4ff" opacity="0.25"/><circle cx="207" cy="35" r="0.5" fill="#efe4ff" opacity="0.56"/><circle cx="1815" cy="80" r="0.7" fill="#efe4ff" opacity="0.32"/><circle cx="1295" cy="102" r="1.1" fill="#efe4ff" opacity="0.80"/><circle cx="811" cy="282" r="1.6" fill="#efe4ff" opacity="0.44"/><circle cx="799" cy="25" r="0.8" fill="#efe4ff" opacity="0.68"/><circle cx="1870" cy="64" r="1.8" fill="#efe4ff" opacity="0.51"/><circle cx="234" cy="88" r="1.3" fill="#efe4ff" opacity="0.30"/><circle cx="149" cy="114" r="1.4" fill="#efe4ff" opacity="0.53"/><circle cx="922" cy="417" r="0.6" fill="#efe4ff" opacity="0.45"/><circle cx="603" cy="1" r="0.5" fill="#efe4ff" opacity="0.45"/><circle cx="175" cy="98" r="1.8" fill="#efe4ff" opacity="0.67"/><circle cx="1466" cy="183" r="1.7" fill="#efe4ff" opacity="0.78"/><circle cx="1537" cy="277" r="1.3" fill="#efe4ff" opacity="0.41"/><circle cx="781" cy="208" r="1.2" fill="#efe4ff" opacity="0.54"/><circle cx="1385" cy="279" r="1.4" fill="#efe4ff" opacity="0.64"/><circle cx="1698" cy="354" r="1.9" fill="#efe4ff" opacity="0.46"/><circle cx="935" cy="402" r="1.9" fill="#efe4ff" opacity="0.41"/><circle cx="152" cy="143" r="1.7" fill="#efe4ff" opacity="0.63"/><circle cx="1417" cy="401" r="1.6" fill="#efe4ff" opacity="0.32"/><circle cx="457" cy="335" r="0.6" fill="#efe4ff" opacity="0.75"/><circle cx="1536" cy="266" r="1.5" fill="#efe4ff" opacity="0.52"/><circle cx="850" cy="366" r="1.3" fill="#efe4ff" opacity="0.72"/><circle cx="519" cy="288" r="1.1" fill="#efe4ff" opacity="0.44"/><circle cx="360" cy="247" r="0.8" fill="#efe4ff" opacity="0.74"/><circle cx="1578" cy="141" r="1.5" fill="#efe4ff" opacity="0.73"/><circle cx="222" cy="129" r="1.8" fill="#efe4ff" opacity="0.20"/><circle cx="253" cy="166" r="0.5" fill="#efe4ff" opacity="0.62"/><circle cx="1723" cy="72" r="0.8" fill="#efe4ff" opacity="0.77"/><circle cx="1300" cy="185" r="84" fill="#f3d9ff"/><path fill="#6d3fa8" d="M0 470C192 470 192 493.9805450495242 384 493.9805450495242C576 493.9805450495242 576 431.0206473530366 768 431.0206473530366C960 431.0206473530366 960 424.02006248665043 1152 424.02006248665043C1344 424.02006248665043 1344 485.1902131341352 1536 485.1902131341352C1728 485.1902131341352 1728 411.91214541062345 1920 411.91214541062345V1200H0Z"/><path fill="#50308a" d="M0 570C160 570 160 613.665902406753 320 613.665902406753C480 613.665902406753 480 582.8217502975938 640 582.8217502975938C800 582.8217502975938 800 605.157251658457 960 605.157251658457C1120 605.157251658457 1120 517.9286236865114 1280 517.9286236865114C1440 517.9286236865114 1440 546.378299196427 1600 546.378299196427C1760 546.378299196427 1760 600.0745943468412 1920 600.0745943468412V1200H0Z"/><path fill="#38246b" d="M0 690C192 690 192 753.707187359085 384 753.707187359085C576 753.707187359085 576 696.6979441403868 768 696.6979441403868C960 696.6979441403868 960 702.3471674799673 1152 702.3471674799673C1344 702.3471674799673 1344 728.8438358105923 1536 728.8438358105923C1728 728.8438358105923 1728 718.3484686251489 1920 718.3484686251489V1200H0Z"/><path fill="#25194e" d="M0 830C137.14285714285714 830 137.14285714285714 858.0390138961557 274.2857142857143 858.0390138961557C411.42857142857144 858.0390138961557 411.42857142857144 841.7065526878957 548.5714285714286 841.7065526878957C685.7142857142858 841.7065526878957 685.7142857142858 782.0310254637296 822.8571428571429 782.0310254637296C960 782.0310254637296 960 775.4449689041102 1097.142857142857 775.4449689041102C1234.2857142857142 775.4449689041102 1234.2857142857142 843.5923713788354 1371.4285714285713 843.5923713788354C1508.5714285714287 843.5923713788354 1508.5714285714287 796.9857640876369 1645.7142857142858 796.9857640876369C1782.857142857143 796.9857640876369 1782.857142857143 839.7370209124578 1920 839.7370209124578V1200H0Z"/><path fill="#171136" d="M0 980C192 980 192 955.0920630642642 384 955.0920630642642C576 955.0920630642642 576 952.3039210877865 768 952.3039210877865C960 952.3039210877865 960 992.0017224280172 1152 992.0017224280172C1344 992.0017224280172 1344 992.9488476845197 1536 992.9488476845197C1728 992.9488476845197 1728 1011.283033723609 1920 1011.283033723609V1200H0Z"/></svg>
