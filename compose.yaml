@@ -11,7 +11,8 @@ services:
       - ./config/services.yaml:/app/config/services.yaml:ro
       - ./config/widgets.yaml:/app/config/widgets.yaml:ro
       - ./config/bookmarks.yaml:/app/config/bookmarks.yaml:ro
-      # The look: petals (default), classic, routes or dusk. Set HOMEPAGE_LOOK in .env.
+      # The look: petals (default), routes, dusk, daylight, contrast or classic.
+      # Set HOMEPAGE_LOOK in .env.
       - ./looks/${HOMEPAGE_LOOK:-petals}/custom.css:/app/config/custom.css:ro
       - ./looks/${HOMEPAGE_LOOK:-petals}/background.svg:/app/public/images/background.svg:ro
       # Uncomment if your Miabi console uses a private CA:
