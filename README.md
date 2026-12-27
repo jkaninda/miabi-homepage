@@ -5,7 +5,7 @@ workspace at a glance, using only Miabi's REST API (`/api/v1`) with a read-only 
 
 ![Miabi workspace dashboard in the default Petals look: workspace, traffic and live application tiles](docs/look-petals.jpg)
 
-It comes in [four looks](#looks).
+It comes in [six looks](#looks).
 
 ## What's on it
 
@@ -98,15 +98,20 @@ A look changes the top bar, background and colours. The tiles and layout stay th
 | ![Petals: Miabi mark on navy with a floating glass bar](docs/look-petals.jpg) | ![Routes: traffic paths on near-black with a slim bar](docs/look-routes.jpg) |
 | The Miabi mark on navy, floating glass bar | Traffic paths on near-black, slim bar that stays visible as you scroll |
 
-| Dusk | Classic |
+| Dusk | Daylight |
 |---|---|
-| ![Dusk: violet hills under a moon with a large header](docs/look-dusk.jpg) | ![Classic: plain slate](docs/look-classic.jpg) |
-| Violet hills under a moon, large open header | Plain slate, no background image |
+| ![Dusk: violet hills under a moon with a large header](docs/look-dusk.jpg) | ![Daylight: lilac sunrise on white](docs/look-daylight.jpg) |
+| Violet hills under a moon, large open header | Light look for bright rooms, lilac sunrise on white |
+
+| Contrast | Classic |
+|---|---|
+| ![Contrast: white on pure black with large figures](docs/look-contrast.jpg) | ![Classic: plain slate](docs/look-classic.jpg) |
+| Pure black, larger and bolder text, no picture. For wall screens and easier reading | Plain slate, no background image |
 
 **On Miabi**, install `miabi.yaml` first, then apply the look you want:
 
 ```bash
-miabi apply -f looks/dusk/miabi.yaml     # or classic, petals, routes
+miabi apply -f looks/dusk/miabi.yaml     # or petals, routes, daylight, contrast, classic
 ```
 
 Every look file defines the same `Config/homepage-look`, so applying one replaces the last and
@@ -120,6 +125,16 @@ Miabi redeploys the dashboard. Two things to know:
 
 **To make your own**, copy a folder in `looks/`, change `custom.css` and `background.svg`, update
 the name in the comments and description of its `miabi.yaml`, then sync as below.
+
+### Share your look
+
+Made one you like? Open a pull request with:
+
+- the folder in `looks/`, synced with `scripts/sync-manifests.py`
+- a 1440 × 1000 screenshot at `docs/look-<name>.jpg`, with no real workspace data in it
+- a row in the table above
+
+Check it on a phone-sized screen too, and only use images you have the right to share.
 
 ## Editing
 

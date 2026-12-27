@@ -1,0 +1,70 @@
+# Look: daylight - Lilac sunrise on white, light and airy.
+#
+#   miabi apply -f looks/daylight/miabi.yaml
+#
+# Replaces the homepage-look config from ../../miabi.yaml; Miabi then redeploys the
+# dashboard. Install that bundle first, and don't add --prune here: this file names
+# only the look, so pruning would delete the rest of the dashboard.
+# The embedded files are copies of the ones beside this file. Edit those, then run
+# scripts/sync-manifests.py.
+---
+apiVersion: miabi.io/v1
+kind: Config
+metadata:
+  name: homepage-look
+  annotations:
+    miabi.io/description: "Homepage look: daylight (Lilac sunrise on white, light and airy)"
+spec:
+  delimiters: ["<<", ">>"]
+  data:
+    custom.css: |
+      /* Look: daylight - Lilac sunrise on white, light and airy */
+
+      /* Palette: settings.yaml keeps the dark theme, so the shades run in reverse (50 is the
+         darkest, 900 the lightest) and its light-on-dark text comes out dark on light. */
+      html.theme-slate {
+        color-scheme: light;
+        --color-50: 24 16 48; --color-100: 36 26 66; --color-200: 46 34 82; --color-300: 75 63 110; --color-400: 98 86 134;
+        --color-500: 98 86 134; --color-600: 98 86 134; --color-700: 206 196 230; --color-800: 232 225 246; --color-900: 246 243 252;
+        --color-logo-start: 147 51 234; --color-logo-stop: 107 33 168;
+      }
+
+      /* Background: the page scrolls inside this element, so the picture stays put */
+      #page_wrapper { background: #f7f4fd url("/images/background.svg") center / cover no-repeat; }
+
+      /* Header: one row of readable figures, value above label */
+      #information-widgets .information-widget-label,
+      #information-widgets .information-widget-customapi .flex-none { display: none; }
+      #information-widgets .information-widget-customapi .flex-wrap > div { flex-direction: column-reverse; align-items: flex-start; }
+      #information-widgets .information-widget-customapi span:first-child { font-size: .75rem; color: #5b4f7d; }
+      #information-widgets .information-widget-customapi span:last-child { font-size: 1.05rem; line-height: 1.35; font-weight: 600; color: #181030; }
+      #information-widgets .information-widget-greeting span { color: #181030; font-weight: 600; }
+      #information-widgets .information-widget-datetime span { color: #181030; }
+
+      @media (max-width: 899px) {
+        #information-widgets #widgets-wrap { row-gap: 12px; justify-content: flex-start; }
+        #information-widgets .information-widget-customapi { flex-basis: 100%; }
+        #information-widgets .information-widget-customapi .flex-wrap { gap: 8px 14px; }
+      }
+
+      /* Top bar: white card, figures split by hairlines */
+      #information-widgets { background: #fff !important; border: 1px solid #ddd2f0; border-radius: 16px; padding: 14px 22px; box-shadow: 0 6px 24px rgb(76 29 149 / .1); }
+      @media (min-width: 900px) {
+        #information-widgets .information-widget-customapi { margin-left: 20px; }
+        #information-widgets .information-widget-customapi .flex-wrap > div { padding: 0 20px; border-left: 1px solid #ddd2f0; }
+      }
+
+      /* Tiles and bookmarks */
+      .service-card, .bookmark > a { background: rgb(255 255 255 / .94) !important; border: 1px solid #e3daf3; border-radius: 10px; box-shadow: 0 2px 8px rgb(76 29 149 / .06); }
+      .service-card:hover, .bookmark > a:hover { border-color: #a855f7; }
+      .service-block, .service-container .justify-between, .bookmark-icon { background: #f1ebfb !important; border-radius: 6px; }
+      .service-block { flex: 1 1 auto; margin: 2px; padding: 4px 2px; }
+      .service-block-value { font-weight: 600; font-size: .9rem; white-space: nowrap; color: #181030; }
+      .service-block-label { font-weight: 500; text-transform: none; color: #5b4f7d; }
+      .service-container .justify-between .font-thin { font-weight: 500; }
+      .service-description { color: #5b4f7d !important; font-weight: 400; }
+
+      /* The white Miabi mark needs to be dark here */
+      img[src*="logo-white"] { filter: brightness(0) opacity(.8); }
+    background.svg: |
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1200" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="s" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#f7f1fe"/></linearGradient></defs><path fill="url(#s)" d="M0 0h1920v1200H0z"/><circle cx="1480" cy="1010" r="1250" fill="#f3ecfd"/><circle cx="1480" cy="1010" r="1010" fill="#ebe0fb"/><circle cx="1480" cy="1010" r="790" fill="#e1d1f8"/><circle cx="1480" cy="1010" r="590" fill="#d5bef4"/><circle cx="1480" cy="1010" r="410" fill="#c6a6ef"/><circle cx="1480" cy="1010" r="250" fill="#fff"/><path fill="#e9dffa" d="M0 930C260 850 520 880 800 960S1420 1090 1920 960V1200H0Z"/><path fill="#f7f4fd" d="M0 1050C360 980 700 1010 1040 1080S1600 1150 1920 1070V1200H0Z"/></svg>

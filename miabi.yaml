@@ -8,7 +8,7 @@
 # The files embedded in homepage-config are copies of ./config, and those in homepage-look
 # are copies of ./looks/petals. Edit those, then run scripts/sync-manifests.py.
 #
-# Other looks: miabi apply -f looks/<classic|petals|routes|dusk>/miabi.yaml
+# Other looks: miabi apply -f looks/<petals|routes|dusk|daylight|contrast|classic>/miabi.yaml
 # Applying this file again brings Petals back, so re-apply your look after it.
 #
 # Remove everything with: miabi delete -f miabi.yaml
